@@ -623,10 +623,14 @@ void FMRadioMtkControl::cancelSearch()
     if (!m_tunerAvailable)
         return;
 
-    m_searchAll = false;
     m_searchMode = QRadioTuner::SearchFast;
     m_timer->stop();
     lseek(m_fd, 0, SEEK_END);
+    if (m_searchAll) {
+        m_searchAll = false;
+        setFrequency(m_searchStartFreq);
+        setMuted(m_searchStartMute);
+    }
     m_scanning = false;
     emit searchingChanged(m_scanning);
 }
